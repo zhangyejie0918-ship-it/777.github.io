@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电子烟材料再设计研究展板</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cork: #C8A97A;
+    --cork-light: #E8D5B5;
+    --cork-dark: #8B6F47;
+    --aluminum: #8A9BA8;
+    --aluminum-light: #C5D0D8;
+    --aluminum-dark: #4A5A68;
+    --green-eco: #5A7A5A;
+    --green-light: #8BAE8B;
+    --pink-ref: #E8889A;
+    --charcoal: #2C2C2C;
+    --off-white: #F5F0E8;
+    --paper: #FAF7F2;
+    --ink: #1A1A1A;
+    --border: #D4C9B8;
+    --warn-red: #C94040;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .board {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background texture */
+  .board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,0,0,0.03) 39px, rgba(0,0,0,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,0,0,0.02) 39px, rgba(0,0,0,0.02) 40px);
+    pointer-events: none;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 32px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--charcoal);
+    position: relative;
+  }
+
+  .title-block {}
+
+  .title-en {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-eco);
+    margin-bottom: 6px;
+  }
+
+  .title-main {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .title-sub {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: #666;
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #999;
+    line-height: 2;
+    padding-top: 8px;
+  }
+
+  .eco-badge {
+    display: inline-block;
+    background: var(--green-eco);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 3px 10px;
+    margin-top: 4px;
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--charcoal);
+    margin-bottom: 36px;
+  }
+
+  .problem-card {
+    background: var(--paper);
+    padding: 20px 22px;
+  }
+
+  .problem-card.highlight {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  .problem-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+
+  .problem-stat {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: var(--warn-red);
+  }
+
+  .problem-card.highlight .problem-stat {
+    color: #FF8080;
+  }
+
+  .problem-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green-eco);
+    width: 28px;
+  }
+
+  .section-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ORIGINAL DESIGN ── */
+  .original-section {
+    margin-bottom: 40px;
+  }
+
+  .original-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    background: #F0EDE8;
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .original-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .original-img-wrap img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+  }
+
+  .original-content {}
+
+  .original-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .original-name-en {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  .problem-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    border: 1px solid;
+  }
+
+  .tag-bad {
+    border-color: var(--warn-red);
+    color: var(--warn-red);
+    background: rgba(201,64,64,0.05);
+  }
+
+  .tag-neutral {
+    border-color: #999;
+    color: #666;
+  }
+
+  .original-issues {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .issue-item {
+    background: white;
+    border-left: 3px solid var(--warn-red);
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .issue-title {
+    font-weight: 600;
+    margin-bottom: 3px;
+    font-size: 12px;
+  }
+
+  .issue-desc {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── REDESIGN SECTIONS ── */
+  .redesigns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .redesign-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .redesign-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rd1 .redesign-header {
+    background: var(--cork-light);
+    border-bottom: 2px solid var(--cork);
+  }
+
+  .rd2 .redesign-header {
+    background: var(--aluminum-light);
+    border-bottom: 2px solid var(--aluminum-dark);
+  }
+
+  .redesign-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .redesign-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .rd1 .redesign-type {
+    background: var(--cork);
+    color: white;
+  }
+
+  .rd2 .redesign-type {
+    background: var(--aluminum-dark);
+    color: white;
+  }
+
+  .redesign-body {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+  }
+
+  .redesign-img {
+    background: #F5F5F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    min-height: 240px;
+  }
+
+  .redesign-img img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+  }
+
+  .redesign-specs {
+    padding: 16px 18px;
+  }
+
+  .spec-concept {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .spec-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: white;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    min-width: 70px;
+    text-align: center;
+  }
+
+  .rd1 .spec-key { background: var(--cork-dark); }
+  .rd2 .spec-key { background: var(--aluminum-dark); }
+
+  .spec-val {
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* Benefits strip */
+  .benefits-strip {
+    display: flex;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 0;
+  }
+
+  .benefit {
+    flex: 1;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rd1 .benefit { background: rgba(200,169,122,0.1); }
+  .rd2 .benefit { background: rgba(138,155,168,0.1); }
+
+  .benefit-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .benefit-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #555;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison-section {
+    margin-bottom: 36px;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .compare-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--charcoal);
+  }
+
+  .compare-table th:nth-child(1) { width: 18%; }
+  .compare-table th:nth-child(2) { background: rgba(0,0,0,0.04); }
+  .compare-table th:nth-child(3) { background: rgba(200,169,122,0.15); }
+  .compare-table th:nth-child(4) { background: rgba(138,155,168,0.15); }
+
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .compare-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+  .compare-table td:nth-child(2) { background: rgba(0,0,0,0.03); }
+  .compare-table td:nth-child(3) { background: rgba(200,169,122,0.08); }
+  .compare-table td:nth-child(4) { background: rgba(138,155,168,0.08); }
+
+  .cat-label {
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  .dot-bad { color: var(--warn-red); font-size: 14px; }
+  .dot-ok  { color: #E0A020; font-size: 14px; }
+  .dot-good{ color: var(--green-eco); font-size: 14px; }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+
+  .bar-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    min-width: 28px;
+  }
+
+  /* ── LIFECYCLE ── */
+  .lifecycle-section {
+    margin-bottom: 36px;
+  }
+
+  .lifecycle-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .lc-step {
+    background: var(--paper);
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .lc-icon { font-size: 22px; margin-bottom: 6px; }
+  .lc-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .lc-desc { font-size: 10px; color: #666; line-height: 1.5; }
+
+  .lc-arrow {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--border);
+    z-index: 2;
+  }
+
+  .lc-step:last-child .lc-arrow { display: none; }
+
+  .lc-step.bad { border-top: 3px solid var(--warn-red); }
+  .lc-step.eco1 { border-top: 3px solid var(--cork); }
+  .lc-step.eco2 { border-top: 3px solid var(--aluminum-dark); }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: var(--charcoal);
+    color: white;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .conc-item {}
+
+  .conc-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cork-light);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .conc-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #DDD;
+  }
+
+  .conc-desc {
+    font-size: 11px;
+    color: #AAA;
+    line-height: 1.7;
+  }
+
+  /* footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #AAA;
+    letter-spacing: 0.1em;
+  }
+
+  /* Divider labels */
+  .phase-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 16px;
+  }
+
+  .phase-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    background: var(--charcoal);
+    color: white;
+  }
+
+  .phase-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title-block">
+      <div class="title-en">Material Redesign Research · Sustainable Product Design</div>
+      <div class="title-main">电子烟的材料再设计研究</div>
+      <div class="title-sub">从一次性污染品到可持续产品的材料转型路径探索</div>
+      <span class="eco-badge">SUSTAINABLE REDESIGN</span>
+    </div>
+    <div class="header-meta">
+      研究方向 / 产品材料设计<br>
+      研究对象 / Geek Bar 系列电子烟<br>
+      设计维度 / 材料·结构·生命周期<br>
+      再设计数量 / ×2 方案
+    </div>
+  </div>
+
+  <!-- PROBLEM CARDS -->
+  <div class="problem-section">
+    <div class="problem-card highlight">
+      <div class="problem-label">核心问题</div>
+      <div class="problem-stat">▲ 1st</div>
+      <div class="problem-desc">全球电子废弃物增长率首位<br>一次性电子烟是增长最快的电子垃圾品类之一，其电池无法被正常回收</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-label">材料污染</div>
+      <div class="problem-stat" style="color:var(--warn-red)">PCTG<br>/ PC</div>
+      <div class="problem-desc">外壳材料为难以降解的工程塑料，分解时间超过 400 年，微塑料污染严重</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-label">电池危机</div>
+      <div class="problem-stat" style="color:var(--warn-red)">320<br><span style="font-size:14px">mAh</span></div>
+      <div class="problem-desc">每支一次性电子烟内置 320mAh 锂电池，被整体丢弃导致重金属污染地下水与土壤</div>
+    </div>
+  </div>
+
+  <!-- ORIGINAL DESIGN -->
+  <div class="original-section">
+    <div class="section-title">
+      <span class="section-num">00</span>
+      <span class="section-name">原有设计 · 市面主流产品参考</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="original-grid">
+      <div class="original-img-wrap">
+        <img src="/mnt/user-data/uploads/1776838326795_512005ec5201739b7493b414bfd713c.png" alt="原有设计" />
+      </div>
+      <div class="original-content">
+        <div class="original-name">粉色透明一体式电子烟</div>
+        <div class="original-name-en">CURRENT MARKET REFERENCE · DISPOSABLE VAPE DEVICE</div>
+        <div class="problem-tags">
+          <span class="tag tag-bad">一次性使用</span>
+          <span class="tag tag-bad">PC/PCTG 外壳</span>
+          <span class="tag tag-bad">电池整体废弃</span>
+          <span class="tag tag-bad">不可拆解</span>
+          <span class="tag tag-neutral">透明烟弹可视</span>
+          <span class="tag tag-neutral">轻量便携</span>
+        </div>
+        <div class="original-issues">
+          <div class="issue-item">
+            <div class="issue-title">🗑 材料不可降解</div>
+            <div class="issue-desc">透明外壳采用 PC/PCTG 工程塑料，焚烧会释放有毒气体，填埋难以分解</div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-title">🔋 电池污染最重</div>
+            <div class="issue-desc">内置锂电池无法拆卸，与烟弹、外壳一同丢弃，造成土壤重金属污染</div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-title">♻ 无回收机制</div>
+            <div class="issue-desc">产品设计未预留拆解接口，消费者无法自主分类，难以进入专业回收渠道</div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-title">📦 过度消费诱导</div>
+            <div class="issue-desc">一次性结构本质上鼓励高频购买和丢弃，加速消耗资源，与可持续理念背离</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDESIGNS -->
+  <div class="section-title">
+    <span class="section-num">01 / 02</span>
+    <span class="section-name">材料再设计方案</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="redesigns">
+
+    <!-- REDESIGN 1: CORK -->
+    <div class="redesign-card rd1">
+      <div class="redesign-header">
+        <div>
+          <div class="redesign-title">再设计 01 · 软木一次性电子烟</div>
+          <div style="font-size:11px; color:#666; margin-top:3px;">Cork Bark Composite · Disposable</div>
+        </div>
+        <div class="redesign-type">可降解</div>
+      </div>
+      <div class="redesign-body">
+        <div class="redesign-img">
+          <img src="/mnt/user-data/uploads/1776838306156_1b1e468317e09529640565b9b6f73f4.jpg" alt="软木再设计" />
+        </div>
+        <div class="redesign-specs">
+          <div class="spec-concept">
+            针对一次性使用场景进行生态化改造。以<strong>软木树皮复合材料</strong>替代原有 PCTG/PC 塑料外壳，通过木材纤维复合处理工艺提高其成型精度与防水性，使外壳在丢弃后可在自然环境中降解，从根本上解决外壳塑料污染问题。
+          </div>
+          <div class="spec-grid">
+            <div class="spec-row">
+              <span class="spec-key">外壳材料</span>
+              <span class="spec-val">软木树皮 + 纤维复合处理，自然纹理，可生物降解</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">内部结构</span>
+              <span class="spec-val">可拆卸泵体组件 + 320mAh 电池分离结构，便于回收</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">标签系统</span>
+              <span class="spec-val">PP 材质环绕标签，标注口味（葡萄冰、蓝莓冰等），可剥离分类</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">环保亮点</span>
+              <span class="spec-val">外壳降解周期 &lt;5年 vs 传统塑料 400年</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">口味系列</span>
+              <span class="spec-val">蓝莓冰 / 柠檬冰 / 苹果冰 / 葡萄冰，色标区分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-strip">
+        <div class="benefit">
+          <span class="benefit-icon">🌿</span>
+          <span class="benefit-label">天然降解</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🎨</span>
+          <span class="benefit-label">自然质感</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🔌</span>
+          <span class="benefit-label">电池可取出</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🏷</span>
+          <span class="benefit-label">口味色标</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REDESIGN 2: ALUMINUM -->
+    <div class="redesign-card rd2">
+      <div class="redesign-header">
+        <div>
+          <div class="redesign-title">再设计 02 · 铝合金复用电子烟</div>
+          <div style="font-size:11px; color:#666; margin-top:3px;">Aluminum Alloy · Reusable Pod System</div>
+        </div>
+        <div class="redesign-type">可复用</div>
+      </div>
+      <div class="redesign-body">
+        <div class="redesign-img">
+          <img src="/mnt/user-data/uploads/1776838335270_abf874f2400624ca065a3cec5f6c224.jpg" alt="铝合金再设计" />
+        </div>
+        <div class="redesign-specs">
+          <div class="spec-concept">
+            针对重度使用场景设计的<strong>耐用型模块化设备</strong>。铝合金机身可循环使用，电池通过 USB-C 充电，烟弹采用卡扣式连接可单独更换，实现主机永久使用、耗材最小化的设计目标，从本质上改变一次性消费模式。
+          </div>
+          <div class="spec-grid">
+            <div class="spec-row">
+              <span class="spec-key">机身材料</span>
+              <span class="spec-val">铝合金（轻质、耐腐蚀、可回收），拉丝金属工艺</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">烟弹系统</span>
+              <span class="spec-val">PC 透明烟弹 + 卡扣设计，单独更换，无需丢弃机身</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">温控功能</span>
+              <span class="spec-val">滚轮温度控制，可调节雾化温度，优化口感体验</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">充电接口</span>
+              <span class="spec-key-val" style="font-size:11px; color:#333;">USB-C，5V / 1A，兼容通用充电器</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">环保亮点</span>
+              <span class="spec-val">主机终身使用，铝合金回收率达 95%，废弃物减少 &gt;80%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-strip">
+        <div class="benefit">
+          <span class="benefit-icon">♻️</span>
+          <span class="benefit-label">高回收率</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🔄</span>
+          <span class="benefit-label">烟弹可换</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🌡</span>
+          <span class="benefit-label">温度可调</span>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">⚡</span>
+          <span class="benefit-label">USB-C充电</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="comparison-section">
+    <div class="section-title">
+      <span class="section-num">03</span>
+      <span class="section-name">三方案横向对比</span>
+      <span class="section-line"></span>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>评估维度</th>
+          <th>原有设计（PC塑料）</th>
+          <th>再设计 01（软木）</th>
+          <th>再设计 02（铝合金）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cat-label">外壳材料</td>
+          <td>PCTG / PC 工程塑料</td>
+          <td>软木树皮复合材料</td>
+          <td>铝合金（6061）</td>
+        </tr>
+        <tr>
+          <td class="cat-label">使用模式</td>
+          <td><span class="dot-bad">●</span> 一次性，整体丢弃</td>
+          <td><span class="dot-ok">●</span> 一次性，外壳可降解</td>
+          <td><span class="dot-good">●</span> 主机重复，烟弹更换</td>
+        </tr>
+        <tr>
+          <td class="cat-label">电池处理</td>
+          <td><span class="dot-bad">●</span> 无法拆卸，随垃圾填埋</td>
+          <td><span class="dot-ok">●</span> 结构分离，便于取出回收</td>
+          <td><span class="dot-good">●</span> USB-C 充电，长期使用</td>
+        </tr>
+        <tr>
+          <td class="cat-label">外壳降解</td>
+          <td><span class="dot-bad">●</span> 400+ 年</td>
+          <td><span class="dot-good">●</span> &lt;5 年，自然降解</td>
+          <td><span class="dot-good">●</span> 铝合金 95% 可回收</td>
+        </tr>
+        <tr>
+          <td class="cat-label">材料回收性</td>
+          <td>
+            <div class="score-bar"><div class="bar-bg"><div class="bar-fill" style="width:15%;background:var(--warn-red)"></div></div><span class="bar-num">15%</span></div>
+          </td>
+          <td>
+            <div class="score-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%;background:var(--cork)"></div></div><span class="bar-num">60%</span></div>
+          </td>
+          <td>
+            <div class="score-bar"><div class="bar-bg"><div class="bar-fill" style="width:90%;background:var(--aluminum-dark)"></div></div><span class="bar-num">90%</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="cat-label">消费门槛</td>
+          <td><span class="dot-good">●</span> 低，即买即用</td>
+          <td><span class="dot-good">●</span> 低，形态相似</td>
+          <td><span class="dot-ok">●</span> 中，需适应换弹操作</td>
+        </tr>
+        <tr>
+          <td class="cat-label">生命周期废弃</td>
+          <td><span class="dot-bad">●</span> 全件废弃</td>
+          <td><span class="dot-ok">●</span> 外壳降解，电池需单独处理</td>
+          <td><span class="dot-good">●</span> 仅烟弹废弃，主机保留</td>
+        </tr>
+        <tr>
+          <td class="cat-label">产品手感</td>
+          <td>光滑塑料感</td>
+          <td>自然粗粝木纹感</td>
+          <td>金属冷硬质感（烟感凉感）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LIFECYCLE -->
+  <div class="lifecycle-section">
+    <div class="section-title">
+      <span class="section-num">04</span>
+      <span class="section-name">废弃物生命周期对比</span>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="phase-divider">
+      <span class="phase-label">原有设计</span>
+      <span class="phase-line"></span>
+    </div>
+    <div class="lifecycle-flow" style="margin-bottom:12px">
+      <div class="lc-step bad"><div class="lc-icon">🏭</div><div class="lc-name">塑料注塑</div><div class="lc-desc">PCTG/PC 高能耗注塑成型</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step bad"><div class="lc-icon">📦</div><div class="lc-name">出厂销售</div><div class="lc-desc">一次性包装，大量流通</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step bad"><div class="lc-icon">💨</div><div class="lc-name">单次使用</div><div class="lc-desc">使用完毕即整体丢弃</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step bad"><div class="lc-icon">🗑</div><div class="lc-name">混合填埋</div><div class="lc-desc">电池、塑料、烟弹混合丢弃</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step bad"><div class="lc-icon">☠️</div><div class="lc-name">长期污染</div><div class="lc-desc">重金属渗漏、微塑料扩散</div></div>
+    </div>
+
+    <div class="phase-divider">
+      <span class="phase-label">再设计 01 · 软木</span>
+      <span class="phase-line"></span>
+    </div>
+    <div class="lifecycle-flow" style="margin-bottom:12px">
+      <div class="lc-step eco1"><div class="lc-icon">🌳</div><div class="lc-name">软木采集</div><div class="lc-desc">软木橡树树皮，不伤主树</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco1"><div class="lc-icon">🔧</div><div class="lc-name">复合处理</div><div class="lc-desc">纤维复合成型，防水处理</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco1"><div class="lc-icon">💨</div><div class="lc-name">单次使用</div><div class="lc-desc">使用后外壳 / 内件分离丢弃</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco1"><div class="lc-icon">♻️</div><div class="lc-name">分类回收</div><div class="lc-desc">电池单独回收，外壳填埋</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco1"><div class="lc-icon">🌱</div><div class="lc-name">自然降解</div><div class="lc-desc">木质外壳 &lt;5年完全降解</div></div>
+    </div>
+
+    <div class="phase-divider">
+      <span class="phase-label">再设计 02 · 铝合金</span>
+      <span class="phase-line"></span>
+    </div>
+    <div class="lifecycle-flow">
+      <div class="lc-step eco2"><div class="lc-icon">⚙️</div><div class="lc-name">铝合金加工</div><div class="lc-desc">高回收率金属，耐用主机</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco2"><div class="lc-icon">🔄</div><div class="lc-name">长期复用</div><div class="lc-desc">USB-C 充电，主机不换</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco2"><div class="lc-icon">🔌</div><div class="lc-name">仅换烟弹</div><div class="lc-desc">PC 烟弹卡扣更换，废弃物极少</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco2"><div class="lc-icon">♻️</div><div class="lc-name">金属回收</div><div class="lc-desc">主机报废后铝合金 95% 可回收</div><div class="lc-arrow">›</div></div>
+      <div class="lc-step eco2"><div class="lc-icon">✅</div><div class="lc-name">闭环材料</div><div class="lc-desc">废弃物减少 &gt;80%，最优方案</div></div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="section-title">
+    <span class="section-num">05</span>
+    <span class="section-name">研究结论</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="conclusion">
+    <div class="conc-item">
+      <div class="conc-num">01</div>
+      <div class="conc-title">材料替代是首要策略</div>
+      <div class="conc-desc">以软木复合材料替代 PC/PCTG，在不改变一次性使用习惯的前提下，大幅降低外壳的环境持久性。自然纹理同时赋予产品差异化的触感与审美。</div>
+    </div>
+    <div class="conc-item">
+      <div class="conc-num">02</div>
+      <div class="conc-title">电池是核心污染节点</div>
+      <div class="conc-desc">电子烟最大的污染并非外壳，而是随整体丢弃的锂电池。两种再设计方案均针对这一核心问题，分别通过分离结构（方案1）和充电复用（方案2）进行解决。</div>
+    </div>
+    <div class="conc-item">
+      <div class="conc-num">03</div>
+      <div class="conc-title">模块化是长效路径</div>
+      <div class="conc-desc">铝合金模块化设计代表了更彻底的可持续转型——通过卡扣烟弹替换系统，将用户的重复购买行为从"整体废弃"转向"耗材替换"，是减少电子垃圾的最优解。</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>材料再设计研究 · MATERIAL REDESIGN RESEARCH</span>
+    <span>研究对象 / 一次性电子烟 · Geek Bar Series</span>
+    <span>设计方案 / 软木复合 × 铝合金模块化</span>
+  </div>
+
+</div>
+</body>
+</html>
